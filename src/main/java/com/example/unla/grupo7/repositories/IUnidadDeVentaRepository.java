@@ -40,4 +40,27 @@ public interface IUnidadDeVentaRepository
     // Unidad en la que trabaja un empleado activo (su usuario es su email)
     @Query("select s.unidadDeVenta from Staff s where lower(s.email) = lower(:email) and s.activo = true")
     Optional<UnidadDeVenta> findByEmpleadoActivoEmail(@Param("email") String email);
+
+ 
+@Query("""
+    SELECT u
+    FROM UnidadDeVenta u
+    WHERE (:festivalId IS NULL
+           OR u.festival.idFestival = :festivalId)
+      AND (:activo IS NULL
+           OR u.activo = :activo)
+      AND (
+           :tipo IS NULL
+           OR (:tipo = 'FOOD_TRUCK' AND TYPE(u) = FoodTruck)
+           OR (:tipo = 'PUESTO' AND TYPE(u) = PuestoDesarmable)
+      )
+    """)
+List<UnidadDeVenta> buscarConFiltros(
+        @Param("festivalId") Long festivalId,
+        @Param("tipo") String tipo,
+        @Param("activo") Boolean activo
+);
+
+   
+
 }
