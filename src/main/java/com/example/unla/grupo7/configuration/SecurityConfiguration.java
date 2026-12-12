@@ -36,52 +36,66 @@ public class SecurityConfiguration {
         return provider;
     }
 
+    
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http,
-            AuthenticationProvider authenticationProvider)
-            throws Exception {
+        HttpSecurity http,
+        AuthenticationProvider authenticationProvider)
+        throws Exception {
 
-        http
-            .authenticationProvider(authenticationProvider)
+    http
+        .authenticationProvider(authenticationProvider)
 
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                    "/",
-                    "/login",
-                    "/registrarunidad",
-                    "/registrarunidad/**",
-                    "/exito",
-                    "/css/**",
-                    "/js/**",
-                    "/images/**",
-                    "/webjars/**"
-                ).permitAll()
+        .csrf(csrf -> csrf
+            .ignoringRequestMatchers("/api/**")
+        )
 
-                .requestMatchers(
-                    "/festivales/*/unidades",
-                    "/festivales/reporte-mayores-canon"
-                ).hasRole("ADMINISTRADOR")
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers(
+                "/",
+                "/login",
+                "/registrarunidad",
+                "/registrarunidad/**",
+                "/exito",
+                "/css/**",
+                "/js/**",
+                "/images/**",
+                "/webjars/**"
+            ).permitAll()
 
-                .requestMatchers("/responsable/platos/**")
-                .hasAnyRole("RESPONSABLE", "EMPLEADO")
+            // Acceso público a la API REST y Swagger
+            .requestMatchers(
+                "/api/**",
+                "/swagger-ui.html",
+                "/swagger-ui/**",
+                "/v3/api-docs/**"
+            ).permitAll()
 
-                .anyRequest().authenticated()
-            )
+            .requestMatchers(
+                "/festivales/*/unidades",
+                "/festivales/reporte-mayores-canon"
+            ).hasRole("ADMINISTRADOR")
 
-            .formLogin(form -> form
-                .loginPage("/login")
-                .loginProcessingUrl("/login")
-                .defaultSuccessUrl("/", true)
-                .failureUrl("/login?error=true")
-                .permitAll()
-            )
+            .requestMatchers("/responsable/platos/**")
+            .hasAnyRole("RESPONSABLE", "EMPLEADO")
 
-            .logout(logout -> logout
-                .logoutSuccessUrl("/?logout=true")
-                .permitAll()
-            );
+            .anyRequest().authenticated()
+        )
 
-        return http.build();
-    }
+        .formLogin(form -> form
+            .loginPage("/login")
+            .loginProcessingUrl("/login")
+            .defaultSuccessUrl("/", true)
+            .failureUrl("/login?error=true")
+            .permitAll()
+        )
+
+        .logout(logout -> logout
+            .logoutSuccessUrl("/?logout=true")
+            .permitAll()
+        );
+
+    return http.build();
+}
+
 }

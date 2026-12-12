@@ -517,3 +517,9 @@ empleado@festival.com 1234
 | **CU-20** | Ver cronograma de trabajo | Empleado | Permite verificar si debe trabajar en un festival activo actualmente y en qué unidad. | **Aixa** |
 | **CU-21** | Cerrar caja al finalizar el día | Empleado (Cajero) | Cierre de caja diario con opción de descarga de reporte en PDF. | **Tomas** |
 | **CU-22** | Cargar pedidos | Empleado | Registro y carga de los pedidos en el sistema. | **Tomas** |
+
+**Tiziano Pose**
+Controladores creados: UnidadDeVentaRestController.
+Endpoints: Get y Post de Unidad De Venta.
+Link: http://localhost:8080/swagger-ui.html
+**Tiziano Pose**
