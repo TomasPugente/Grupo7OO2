@@ -536,4 +536,4 @@ Interfaz interactiva disponible en `http://localhost:8080/swagger-ui/index.html`
 - **Endpoints:**
   - `GET /api/staff` — lista empleados (Cajeros y Cocineros) con filtros opcionales por `activo`, `idUnidadDeVenta`, `nombre`, `apellido`, `dni`, `sueldoMinimo`, `sueldoMaximo`, `turno` (solo Cajeros) y `especialidad` (solo Cocineros).
   - `POST /api/staff` — registra un empleado nuevo (Cajero o Cocinero), crea su cuenta de usuario y envía las credenciales por mail.
-- **Link al PR:** _Pendiente de abrir contra `api-rest`_
+- **Link al PR:** [#38 - Hito 3: StaffRestController con GET y POST de empleados](https://github.com/TomasPugente/Grupo7OO2/pull/38)
