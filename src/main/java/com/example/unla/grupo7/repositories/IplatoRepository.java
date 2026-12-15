@@ -46,5 +46,19 @@ public interface IplatoRepository extends JpaRepository<Plato, Long> {
   Optional<Plato> findByIdAndUnidadDeVenta_IdUnidadDeVenta(
           Long id, Long idUnidadDeVenta);
 
-          
+         // API REST: filtros opcionales combinables (los parámetros null no se aplican)
+  @Query("""
+          select p from Plato p
+          where (:unidadId is null or p.unidadDeVenta.idUnidadDeVenta = :unidadId)
+            and (:nombre is null or lower(p.nombre) like lower(concat('%', :nombre, '%')))
+            and (:precioMin is null or p.precioVenta >= :precioMin)
+            and (:precioMax is null or p.precioVenta <= :precioMax)
+            and (:activo is null or p.activo = :activo)
+          order by p.nombre asc
+          """)
+  List<Plato> buscarConFiltros(@Param("unidadId") Long unidadId,
+                               @Param("nombre") String nombre,
+                               @Param("precioMin") BigDecimal precioMin,
+                               @Param("precioMax") BigDecimal precioMax,
+                               @Param("activo") Boolean activo);
 }
