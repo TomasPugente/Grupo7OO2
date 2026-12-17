@@ -520,7 +520,7 @@ empleado@festival.com 1234
 
 **Tiziano Pose**
 Controladores creados: UnidadDeVentaRestController.
-Endpoints: Get y Post de Unidad De Venta.
+Endpoints: Get (filtra por ID de Festival, tipo de Unidad de Venta y Si está activo o no) y Post de Unidad De Venta.
 Link: http://localhost:8080/swagger-ui.html
 **Tiziano Pose**
 
@@ -534,3 +534,10 @@ Link: http://localhost:8080/swagger-ui.html
   Controladores creados: StaffRestController.
   Endpoints: Get (filtra por activo, unidad de venta, nombre, apellido, dni, sueldo  mínimo, sueldo máximo, turno y especialidad) y Post de empleado (Cajero o Cocinero).
   Link: http://localhost:8080/swagger-ui.html  **Aixa Mengassini**
+
+**Tomas Pugente**
+Controlados creados: FestivalRestController.
+Endpoints: Get (filtra por nombre, temporada y activo).
+Post de Festivales.
+Link: http://localhost:8080/swagger-ui.html
+**Tomas Pugente**
