@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
 
-@Getter @Setter 
+@Getter @Setter
 public class StaffDTO {
       private long id;
 
@@ -18,4 +18,9 @@ public class StaffDTO {
     private BigDecimal sueldo;
     private String email;
     private boolean activo;
+
+    private String tipo;
+    private String turno;
+    private String especialidad;
+    private Long unidadDeVentaId;
 }

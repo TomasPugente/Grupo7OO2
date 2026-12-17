@@ -518,11 +518,25 @@ empleado@festival.com 1234
 | **CU-21** | Cerrar caja al finalizar el día | Empleado (Cajero) | Cierre de caja diario con opción de descarga de reporte en PDF. | **Tomas** |
 | **CU-22** | Cargar pedidos | Empleado | Registro y carga de los pedidos en el sistema. | **Tomas** |
 
-**Tiziano Pose**
-Controladores creados: UnidadDeVentaRestController.
-Endpoints: Get y Post de Unidad De Venta.
-Link: http://localhost:8080/swagger-ui.html
-**Tiziano Pose**
+## ApiRest
+
+Controladores REST desarrollados para el Hito 3, documentados con Swagger.
+Interfaz interactiva disponible en `http://localhost:8080/swagger-ui/index.html`
+(especificación OpenAPI en `/v3/api-docs`).
+
+### Tiziano Pose
+- **Controlador:** `UnidadDeVentaRestController` (`/api/unidades`)
+- **Endpoints:**
+  - `GET /api/unidades` — lista unidades de venta con filtros opcionales por `festivalId`, `tipo` (FOOD_TRUCK o PUESTO) y `activo`.
+  - `POST /api/unidades` — registra una unidad de venta nueva y genera las credenciales de su responsable.
+- **Link al PR:** [#36 - Agregar funcionalidad para gestionar unidades de venta a través de la API REST](https://github.com/TomasPugente/Grupo7OO2/pull/36)
+
+### Aixa Mengassini
+- **Controlador:** `StaffRestController` (`/api/staff`)
+- **Endpoints:**
+  - `GET /api/staff` — lista empleados (Cajeros y Cocineros) con filtros opcionales por `activo`, `idUnidadDeVenta`, `nombre`, `apellido`, `dni`, `sueldoMinimo`, `sueldoMaximo`, `turno` (solo Cajeros) y `especialidad` (solo Cocineros).
+  - `POST /api/staff` — registra un empleado nuevo (Cajero o Cocinero), crea su cuenta de usuario y envía las credenciales por mail.
+- **Link al PR:** [#38 - Hito 3: StaffRestController con GET y POST de empleados](https://github.com/TomasPugente/Grupo7OO2/pull/38)
 
 **Ian Raschella**
 Controladores creados: PlatoRestController.

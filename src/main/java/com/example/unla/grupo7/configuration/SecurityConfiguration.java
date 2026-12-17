@@ -66,6 +66,7 @@ public class SecurityConfiguration {
             // Acceso público a la API REST y Swagger
             .requestMatchers(
                 "/api/**",
+                "/error",
                 "/swagger-ui.html",
                 "/swagger-ui/**",
                 "/v3/api-docs/**"

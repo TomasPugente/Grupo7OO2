@@ -40,6 +40,18 @@ public interface IStaffService {
         String especialidad
     );
 
+    List<Staff> filtrar(
+        Boolean activo,
+        Long idUnidadDeVenta,
+        String nombre,
+        String apellido,
+        String dni,
+        java.math.BigDecimal sueldoMinimo,
+        java.math.BigDecimal sueldoMaximo,
+        String turno,
+        String especialidad
+    );
+
     LiquidacionDTO liquidarYActualizarSueldo(Staff staff, Festival festival);
 
 }

@@ -500,6 +500,108 @@ public class StaffService implements IStaffService {
         return staffRepository.findByUnidadDeVenta_IdUnidadDeVentaAndActivoFalse(idUnidadDeVenta);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Staff> filtrar(
+            Boolean activo,
+            Long idUnidadDeVenta,
+            String nombre,
+            String apellido,
+            String dni,
+            BigDecimal sueldoMinimo,
+            BigDecimal sueldoMaximo,
+            String turno,
+            String especialidad) {
+
+        List<Staff> empleados = staffRepository.findAll();
+
+        return empleados.stream()
+            .filter(e -> {
+
+                if (activo != null && e.isActivo() != activo) {
+                    return false;
+                }
+
+                if (idUnidadDeVenta != null) {
+                    if (e.getUnidadDeVenta() == null
+                        || e.getUnidadDeVenta().getIdUnidadDeVenta()
+                            != idUnidadDeVenta) {
+                        return false;
+                    }
+                }
+
+                if (nombre != null && !nombre.isBlank()) {
+                    if (e.getNombre() == null
+                        || !e.getNombre()
+                            .toLowerCase(Locale.ROOT)
+                            .contains(nombre.trim().toLowerCase(Locale.ROOT))) {
+                        return false;
+                    }
+                }
+
+                if (apellido != null && !apellido.isBlank()) {
+                    if (e.getApellido() == null
+                        || !e.getApellido()
+                            .toLowerCase(Locale.ROOT)
+                            .contains(apellido.trim().toLowerCase(Locale.ROOT))) {
+                        return false;
+                    }
+                }
+
+                if (dni != null && !dni.isBlank()) {
+                    String dniEmpleado = String.valueOf(e.getDni());
+
+                    if (!dniEmpleado.contains(dni.trim())) {
+                        return false;
+                    }
+                }
+
+                if (sueldoMinimo != null) {
+                    if (e.getSueldo() == null
+                            || e.getSueldo().compareTo(sueldoMinimo) < 0) {
+                        return false;
+                    }
+                }
+
+                if (sueldoMaximo != null) {
+                    if (e.getSueldo() == null
+                            || e.getSueldo().compareTo(sueldoMaximo) > 0) {
+                        return false;
+                    }
+                }
+
+                if (turno != null && !turno.isBlank()) {
+                    if (!(e instanceof Cajero cajero)) {
+                        return false;
+                    }
+
+                    if (cajero.getTurno() == null
+                            || !cajero.getTurno().equalsIgnoreCase(turno.trim())) {
+                        return false;
+                    }
+                }
+
+                if (especialidad != null && !especialidad.isBlank()) {
+                    if (!(e instanceof Cocinero cocinero)) {
+                        return false;
+                    }
+
+                    if (cocinero.getEspecialidad() == null
+                            || !cocinero.getEspecialidad()
+                                .toLowerCase(Locale.ROOT)
+                                .contains(
+                                    especialidad.trim()
+                                        .toLowerCase(Locale.ROOT)
+                                )) {
+                        return false;
+                    }
+                }
+
+                return true;
+            })
+            .collect(Collectors.toList());
+    }
+
     public LiquidacionDTO liquidarYActualizarSueldo(Staff staff, Festival festival) {
     Staff real = (Staff) Hibernate.unproxy(staff);
 
