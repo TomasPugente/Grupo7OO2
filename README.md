@@ -543,3 +543,4 @@ Controladores creados: PlatoRestController.
 Endpoints: Get (filtra por unidad de venta, nombre, precio mínimo, precio máximo y estado) y Post de Plato.
 Link: http://localhost:8080/swagger-ui.html
 **Ian Raschella**
+
