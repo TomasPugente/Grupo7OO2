@@ -531,17 +531,11 @@ Interfaz interactiva disponible en `http://localhost:8080/swagger-ui/index.html`
   - `POST /api/unidades` — registra una unidad de venta nueva y genera las credenciales de su responsable.
 - **Link al PR:** [#36 - Agregar funcionalidad para gestionar unidades de venta a través de la API REST](https://github.com/TomasPugente/Grupo7OO2/pull/36)
 
-### Aixa Mengassini
-- **Controlador:** `StaffRestController` (`/api/staff`)
-- **Endpoints:**
-  - `GET /api/staff` — lista empleados (Cajeros y Cocineros) con filtros opcionales por `activo`, `idUnidadDeVenta`, `nombre`, `apellido`, `dni`, `sueldoMinimo`, `sueldoMaximo`, `turno` (solo Cajeros) y `especialidad` (solo Cocineros).
-  - `POST /api/staff` — registra un empleado nuevo (Cajero o Cocinero), crea su cuenta de usuario y envía las credenciales por mail.
-- **Link a Swagger:** http://localhost:8080/swagger-ui/index.html
-- **Link al PR:** [#38 - Hito 3: StaffRestController con GET y POST de empleados](https://github.com/TomasPugente/Grupo7OO2/pull/38)
+Tiziano Pose Controladores creados: UnidadDeVentaRestController. Endpoints: Get (filtra por ID de Festival, tipo de Unidad de Venta y Si está activo o no) y Post de Unidad De Venta. Link: http://localhost:8080/swagger-ui.html Tiziano Pose
 
-**Ian Raschella**
-Controladores creados: PlatoRestController.
-Endpoints: Get (filtra por unidad de venta, nombre, precio mínimo, precio máximo y estado) y Post de Plato.
-Link: http://localhost:8080/swagger-ui.html
-**Ian Raschella**
+Aixa Mengassini Controladores creados: StaffRestController. Endpoints: Get (filtra por activo, unidad de venta, nombre, apellido, dni, sueldo mínimo, sueldo máximo, turno y especialidad) y Post de empleado (Cajero o Cocinero). Link: http://localhost:8080/swagger-ui.html Aixa Mengassini
+
+Ian Raschella Controladores creados: PlatoRestController. Endpoints: Get (filtra por unidad de venta, nombre, precio mínimo, precio máximo y estado) y Post de Plato. Link: http://localhost:8080/swagger-ui.html Ian Raschella
+
+Tomas Pugente Controlados creados: FestivalRestController. Endpoints: Get (filtra por nombre, temporada y activo). Post de Festivales. Link: http://localhost:8080/swagger-ui.html Tomas Pugente
 
