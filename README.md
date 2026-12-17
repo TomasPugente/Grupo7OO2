@@ -529,3 +529,8 @@ Controladores creados: PlatoRestController.
 Endpoints: Get (filtra por unidad de venta, nombre, precio mínimo, precio máximo y estado) y Post de Plato.
 Link: http://localhost:8080/swagger-ui.html
 **Ian Raschella**
+
+**Aixa Mengassini** 
+  Controladores creados: StaffRestController.
+  Endpoints: Get (filtra por activo, unidad de venta, nombre, apellido, dni, sueldo  mínimo, sueldo máximo, turno y especialidad) y Post de empleado (Cajero o Cocinero).
+  Link: http://localhost:8080/swagger-ui.html  **Aixa Mengassini**
