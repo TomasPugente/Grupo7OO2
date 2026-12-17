@@ -46,10 +46,10 @@ INSERT INTO unidad_de_venta (dtype, id_unidad_de_venta, activo, codigo, created_
 ('FoodTruck', 13, 1, 'FT00000013', NOW(6), NOW(6), 'La Pizzería', 216300, 21.5, 'AB113CD', 1, 3),
 ('FoodTruck', 15, 1, 'FT00000015', NOW(6), NOW(6), 'Sushi Pampa', 86700, 8.0, 'AB115CD', 0, 3),
 ('FoodTruck', 17, 1, 'FT00000017', NOW(6), NOW(6), 'Postres del Valle', 136600, 17.0, 'AB117CD', 1, 4),
-('FoodTruck', 19, 1, 'FT00000019', NOW(6), NOW(6), 'Milanesa Master', 185400, 26.0, 'AB119CD', 1, 4),
-('FoodTruck', 21, 1, 'FT00000021', NOW(6), NOW(6), 'Pollo Crocante', 60900, 12.5, 'AB121CD', 0, 5),
-('FoodTruck', 23, 1, 'FT00000023', NOW(6), NOW(6), 'Panes y Más', 125100, 21.5, 'AB123CD', 1, 5),
-('FoodTruck', 25, 1, 'FT00000025', NOW(6), NOW(6), 'Sabores del Norte', 158700, 8.0, 'AB125CD', 1, 5);
+('FoodTruck', 19, 0, 'FT00000019', NOW(6), NOW(6), 'Milanesa Master', 185400, 26.0, 'AB119CD', 1, 4),
+('FoodTruck', 21, 0, 'FT00000021', NOW(6), NOW(6), 'Pollo Crocante', 60900, 12.5, 'AB121CD', 0, 5),
+('FoodTruck', 23, 0, 'FT00000023', NOW(6), NOW(6), 'Panes y Más', 125100, 21.5, 'AB123CD', 1, 5),
+('FoodTruck', 25, 0, 'FT00000025', NOW(6), NOW(6), 'Sabores del Norte', 158700, 8.0, 'AB125CD', 1, 5);
 
 INSERT INTO unidad_de_venta (dtype, id_unidad_de_venta, activo, codigo, created_at, updated_at, nombre_comercial, recaudacion, superficie, cantidad_carpas, tiempo_montaje, festival_id) VALUES
 ('PuestoDesarmable', 2, 1, 'PD00000002', NOW(6), NOW(6), 'La Parrilla Dorada', 71100, 17.0, 4, 34, 1),
